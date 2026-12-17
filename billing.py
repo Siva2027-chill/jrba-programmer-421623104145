@@ -45,10 +45,11 @@ def add_line(description, amount, lines=None):
     return lines
 
 
+# Al-assisted (Copilot), checked by me
 def invoice_total(lines):
     """Return subtotal, discount, GST and total for a list of invoice lines."""
     subtotal = 0
-    for i in range(1, len(lines)):
+    for i in range(len(lines)):
         subtotal += lines[i]["amount"]
     discount = subtotal * discount_percent(subtotal) // 100
     taxable = subtotal - discount
